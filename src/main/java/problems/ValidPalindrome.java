@@ -9,18 +9,35 @@ public class ValidPalindrome {
 
     public static void main(String[] args) {
         ValidPalindrome main = new ValidPalindrome();
-        List<String> arr = new ArrayList<>(Arrays.asList("oso", "Anilina", "reconocer"));
+        List<String> arr = new ArrayList<>(Arrays.asList("oso", "Anilina", "reconocer", "año", "anna", "onio"));
         long start = System.currentTimeMillis(); // Start time
         arr.forEach(s -> {
-            System.out.println(main.isPalindromeV2(s));
+            System.out.println(main.isPalindromeV1(s));
         });
         long end = System.currentTimeMillis();   // End time
         long executionTime = end - start;
+        System.out.println("Execution time: " + executionTime + " ms");
 
+
+        start = System.currentTimeMillis(); // Start time
+        arr.forEach(s -> {
+            System.out.println(main.isPalindromeV2(s));
+        });
+        end = System.currentTimeMillis();   // End time
+        executionTime = end - start;
+        System.out.println("Execution time: " + executionTime + " ms");
+
+
+        start = System.currentTimeMillis(); // Start time
+        arr.forEach(s -> {
+            System.out.println(main.isPalindromeV3(s));
+        });
+        end = System.currentTimeMillis();   // End time
+        executionTime = end - start;
         System.out.println("Execution time: " + executionTime + " ms");
     }
 
-    public boolean isPalindrome(String str) {
+    public boolean isPalindromeV1(String str) {
         str = str.replaceAll("\\s", "").toLowerCase();
 
         int left = 0;
@@ -49,7 +66,7 @@ public class ValidPalindrome {
     public boolean isPalindromeV3(String str) {
         str = str.replaceAll("\\s", "").toLowerCase();
 
-        int length = str.length() - 1;
+        int length = str.length() - 1; // it fail's with onio, it return true tha's incorrect, it's not cheking all values of words with pair length
 
         String finalStr = str;
         return IntStream.range(0, length / 2)
